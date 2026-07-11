@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #f7f7f8;
+  --color-card: #ffffff;
+  --color-border: #e5e5e5;
+  --color-brand: #10a37f;
+  --color-brand-hover: #0d8c6d;
+  --color-text: #0d0d0d;
+  --color-text-secondary: #6e6e80;
+  --font-sans: 'Söhne', 'ui-sans-serif', 'system-ui', -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background-color: #e5e5e5; border-radius: 20px; }
+
+::selection { background-color: #10a37f; color: #fff; }
+
+/* Simple animation */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
