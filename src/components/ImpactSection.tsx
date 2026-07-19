@@ -238,7 +238,7 @@ export default function ImpactSection() {
                       highlightScope: { highlight: "item", fade: "series" },
                     }]}
                     height={260}
-                    legend={{ hidden: true }}
+                    slots={{ legend: null }}
                     skipAnimation={!inView}
                   />
                 ) : (
@@ -360,7 +360,7 @@ export default function ImpactSection() {
                       }]}
                       width={220}
                       height={220}
-                      legend={{ hidden: true }}
+                      slots={{ legend: null }}
                       skipAnimation={!inView}
                     />
                   ) : (
