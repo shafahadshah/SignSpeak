@@ -191,7 +191,6 @@ export default function ImpactSection() {
                     xAxis={[{ label: "Age", min: 0, max: 90 }]}
                     yAxis={[{ label: "Millions", min: 0, max: 60 }]}
                     skipAnimation={!inView}
-                    slotProps={{ popper: { sx: { zIndex: 99999 } } }}
                   />
                 ) : (
                   <div style={{ height: "260px" }} />
@@ -241,7 +240,6 @@ export default function ImpactSection() {
                     height={260}
                     slotProps={{
                       legend: { hidden: true },
-                      popper: { sx: { zIndex: 99999 } },
                     }}
                     skipAnimation={!inView}
                   />
@@ -302,7 +300,6 @@ export default function ImpactSection() {
                     ]}
                     height={260}
                     skipAnimation={!inView}
-                    slotProps={{ popper: { sx: { zIndex: 99999 } } }}
                   />
                 ) : (
                   <div style={{ height: "260px" }} />
@@ -367,7 +364,6 @@ export default function ImpactSection() {
                       height={220}
                       slotProps={{
                         legend: { hidden: true },
-                        popper: { sx: { zIndex: 99999 } },
                       }}
                       skipAnimation={!inView}
                     />
