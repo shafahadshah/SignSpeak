@@ -90,7 +90,7 @@ function PixelHoverGrid({
 }) {
   const [animatingPixels, setAnimatingPixels] = useState(new Set());
   const [containerDimensions, setContainerDimensions] = useState({ width: 0, height: 0 });
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
