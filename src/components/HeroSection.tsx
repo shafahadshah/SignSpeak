@@ -118,11 +118,11 @@ function PixelHoverGrid({
     return pixelArray;
   }, [actualGridSize]);
 
-  const handlePixelHover = useCallback((pixelId) => {
+  const handlePixelHover = useCallback((pixelId: string) => {
     setAnimatingPixels((prev) => new Set(prev).add(pixelId));
   }, []);
 
-  const handleAnimationComplete = useCallback((pixelId) => {
+  const handleAnimationComplete = useCallback((pixelId: string) => {
     setAnimatingPixels((prev) => {
       const newSet = new Set(prev);
       newSet.delete(pixelId);
@@ -130,7 +130,7 @@ function PixelHoverGrid({
     });
   }, []);
 
-  const getPixelColor = useCallback((pixelId) => {
+  const getPixelColor = useCallback((pixelId: string) => {
     const colors = [hoverColor, hoverColor2, hoverColor3, hoverColor4];
     const hash = pixelId.split("-").reduce((acc, val) => acc + parseInt(val), 0);
     return colors[hash % colors.length];
@@ -197,7 +197,7 @@ function PixelHoverGrid({
 }
 
 // ========== TYPING ANIMATION HOOK (UNCHANGED) ==========
-function useTypingAnimation(text, speed = 30) {
+function useTypingAnimation(text: string, speed = 30) {
   const [displayedText, setDisplayedText] = useState("");
   const [isComplete, setIsComplete] = useState(false);
 
@@ -221,7 +221,7 @@ function useTypingAnimation(text, speed = 30) {
 }
 
 // ========== LIVE MESSAGE COMPONENT (UNCHANGED) ==========
-function LiveMessage({ text, isActive = false, delay = 0 }) {
+function LiveMessage({ text, isActive = false, delay = 0 }: { text: string; isActive?: boolean; delay?: number }) {
   const { displayedText, isComplete } = useTypingAnimation(text, 40);
 
   return (
@@ -275,8 +275,8 @@ function VideoTranslationDemo() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [detectedSign, setDetectedSign] = useState("");
   const [confidence, setConfidence] = useState(0);
-  const [translatedText, setTranslatedText] = useState([]);
-  const videoRef = useRef(null);
+  const [translatedText, setTranslatedText] = useState<{ text: string; isActive: boolean }[]>([]);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Simulated sign detection sequence matching video timing
   useEffect(() => {
