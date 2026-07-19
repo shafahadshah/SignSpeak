@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
 
 export const metadata: Metadata = {
   title: "SignSpeak - AI Sign Language Translator",
@@ -15,11 +15,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <body className={`${GeistSans.className} font-sans antialiased text-[#111111] bg-white`}>
         <div className="min-h-screen flex flex-col">
-          <Navbar />
+
+          
           <div className="flex-1">{children}</div>
-          <Footer />
+
         </div>
       </body>
     </html>
